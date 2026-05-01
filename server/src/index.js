@@ -60,7 +60,7 @@ app.use(notFound);
 app.use(errorHandler);
 
 // ─── Boot ─────────────────────────────────────────────────────────────────────
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT;
 
 const boot = async () => {
   try {
