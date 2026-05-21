@@ -2,6 +2,10 @@ const admin = require('../config/firebase');
 const pool = require('../config/database');
 
 const authenticate = async (req, res, next) => {
+  if (!admin) {
+    return res.status(503).json({ error: 'Authentication service is not configured' });
+  }
+
   try {
     const authHeader = req.headers.authorization;
     if (!authHeader?.startsWith('Bearer ')) {
